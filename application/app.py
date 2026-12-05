@@ -76,16 +76,18 @@ if st.button("Prédire le prix", type="primary"):
         Longitude
     ]])
 
+   
     # Standardisation
-    prediction = model.predict(input_data)
-    prediction = max(0, float(prediction[0]))
+    input_scaled = scaler.transform(input_data)
 
     # Prédiction
     prediction = model.predict(input_scaled)
- 
+
+    # Empêcher une valeur négative
+    prediction = max(0, float(prediction[0]))
 
     # Conversion en dollars
-    prix = prediction[0] * 100000
+    prix = prediction * 100000
 
     # Affichage du résultat
     st.success("Prédiction effectuée avec succès !")
