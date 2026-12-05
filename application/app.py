@@ -65,7 +65,6 @@ st.divider()
 
 if st.button("Prédire le prix", type="primary"):
 
-    # Préparation des données
     input_data = np.array([[
         MedInc,
         HouseAge,
@@ -77,27 +76,24 @@ if st.button("Prédire le prix", type="primary"):
         Longitude
     ]])
 
-    # Standardisation
     input_scaled = scaler.transform(input_data)
-    st.write("Input original :", input_data)
-st.write("Input scaled :", input_scaled)
-st.write("Scaler mean :", scaler.mean_)
-st.write("Scaler scale :", scaler.scale_)
 
-    # Prédiction
+    st.write("Input scaled :", input_scaled)
+
     prediction = model.predict(input_scaled)
-
-    # Afficher la prédiction originale
     prediction = float(prediction[0])
+
     st.write("Prédiction originale :", prediction)
 
-    # Conversion en dollars
     prix = prediction * 100000
 
-    # Affichage
     st.success("Prédiction effectuée avec succès !")
     st.subheader("Prix estimé du logement")
-    st.metric(label="Prix estimé", value=f"${prix:,.2f}")
+
+    st.metric(
+        label="Prix estimé",
+        value=f"${prix:,.2f}"
+    )
 
     st.metric(
     label="Fiabilité globale du modèle AI",
