@@ -97,7 +97,7 @@ if st.button("Prédire le prix", type="primary"):
     )
 
     st.metric(
-        label="R² Score du modèle",
+        label="Performance du modèle AI",
         value="79.9%"
     )
 
