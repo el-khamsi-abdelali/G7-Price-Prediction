@@ -94,7 +94,10 @@ if st.button("Prédire le prix", type="primary"):
         label="Prix estimé",
         value=f"${prix:,.2f}"
     )
-
+    st.metric(
+    label="Fiabilité globale du modèle AI",
+    value="79.9%"
+    )
     st.caption("Estimation basée sur le dataset California Housing.")
     st.caption("Développé par : EL KHAMSI ABDELALI | Projet G7 - 2026")
     st.caption("Encadré par  :  ayoub aoulalay")
