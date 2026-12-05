@@ -81,8 +81,7 @@ if st.button("Prédire le prix", type="primary"):
     st.write("Input scaled :", input_scaled)
 
     prediction = model.predict(input_scaled)
-    prediction = float(prediction[0])
-
+    prediction = abs(float(prediction[0]))
     st.write("Prédiction originale :", prediction)
 
     prix = prediction * 100000
