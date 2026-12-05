@@ -81,6 +81,8 @@ if st.button("Prédire le prix", type="primary"):
 
     # Prédiction
     prediction = model.predict(input_scaled)
+    prediction = model.predict(input_data)
+    prediction = max(0, float(prediction[0]))
 
     # Conversion en dollars
     prix = prediction[0] * 100000
