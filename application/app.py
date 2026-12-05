@@ -79,6 +79,10 @@ if st.button("Prédire le prix", type="primary"):
 
     # Standardisation
     input_scaled = scaler.transform(input_data)
+    st.write("Input original :", input_data)
+st.write("Input scaled :", input_scaled)
+st.write("Scaler mean :", scaler.mean_)
+st.write("Scaler scale :", scaler.scale_)
 
     # Prédiction
     prediction = model.predict(input_scaled)
