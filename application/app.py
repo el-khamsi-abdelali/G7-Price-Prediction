@@ -18,7 +18,7 @@ scaler = joblib.load("application/model/scaler.pkl")
 st.title("🏠 Prédiction des prix immobiliers")
 st.write("Application basée sur un Neural Network (MLPRegressor)")
 st.caption("Développé par : EL KHAMSI ABDELALI | Projet G7 - 2026")
-st.caption("Encadré par  :  ayoub aoulalay ")
+st.caption("Encadré par : ayoub aoulalay")
 
 st.divider()
 
@@ -31,6 +31,7 @@ AveRooms = st.number_input("Nombre moyen de chambres", min_value=0.0, value=5.0)
 AveBedrms = st.number_input("Nombre moyen de chambres à coucher", min_value=0.0, value=1.0)
 Population = st.number_input("Population", min_value=0.0, value=1000.0)
 AveOccup = st.number_input("Nombre moyen d'occupants", min_value=0.0, value=3.0)
+
 st.subheader("Localisation du logement")
 
 st.info(
@@ -62,9 +63,9 @@ st.link_button(
 st.divider()
 
 # Bouton de prédiction
-
 if st.button("Prédire le prix", type="primary"):
 
+    # Préparation des données
     input_data = np.array([[
         MedInc,
         HouseAge,
@@ -76,16 +77,17 @@ if st.button("Prédire le prix", type="primary"):
         Longitude
     ]])
 
+    # Standardisation
     input_scaled = scaler.transform(input_data)
 
-    st.write("Input scaled :", input_scaled)
-
+    # Prédiction
     prediction = model.predict(input_scaled)
     prediction = abs(float(prediction[0]))
-    st.write("Prédiction originale :", prediction)
 
+    # Conversion en dollars
     prix = prediction * 100000
 
+    # Affichage du résultat
     st.success("Prédiction effectuée avec succès !")
     st.subheader("Prix estimé du logement")
 
@@ -95,9 +97,10 @@ if st.button("Prédire le prix", type="primary"):
     )
 
     st.metric(
-    label="Fiabilité globale du modèle AI",
-    value="79.9%"
+        label="R² Score du modèle",
+        value="79.9%"
     )
+
     st.caption("Estimation basée sur le dataset California Housing.")
     st.caption("Développé par : EL KHAMSI ABDELALI | Projet G7 - 2026")
-    st.caption("Encadré par  :  ayoub aoulalay")
+    st.caption("Encadré par : ayoub aoulalay")
